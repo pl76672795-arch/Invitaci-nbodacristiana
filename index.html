@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1F3629" />
+  <title>Sam &amp; Edita · Nuestra Boda · 6 de febrero de 2027</title>
+  <meta name="description" content="Con la bendición de Dios te invitamos a celebrar nuestra boda: Sam & Edita. Sábado 6 de febrero de 2027, Iglesia Los Andes y Tres Raíces – Pomalca." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F3629'/%3E%3Ccircle cx='25' cy='35' r='11' fill='none' stroke='%23E7CE8E' stroke-width='3.5'/%3E%3Ccircle cx='39' cy='35' r='11' fill='none' stroke='%23C59E4A' stroke-width='3.5'/%3E%3Cpath d='M32 10v11M28 14h8' stroke='%23E7CE8E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --olivo: #1F3629;
+      --olivo-profundo: #15251C;
+      --oro: #C59E4A;
+      --oro-claro: #E7CE8E;
+      --oro-oscuro: #8E6D28;
+      --marfil: #FCF9F3;
+      --oro-grad: linear-gradient(135deg, #9A762B 0%, #EBD499 35%, #C59E4A 58%, #F4E4B8 80%, #8E6D28 100%);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #132119;
+      background-image: radial-gradient(circle at 50% 0%, #274333 0%, #111E16 74%);
+      background-attachment: fixed;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #2A382F;
+    }
+    .shell {
+      position: relative;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--marfil);
+      overflow-x: hidden;
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ---------- Sobre 3D de apertura ---------- */
+    .gate {
+      position: fixed;
+      inset: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 90;
+      background: var(--olivo-profundo);
+      overflow: hidden;
+      transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .gate.opening {
+      opacity: 0;
+      transform: translateX(-50%) scale(1.06);
+      pointer-events: none;
+    }
+    .gate.gone { display: none; }
+    .gate img, .gate video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gate-cta {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 88px 24px max(2.4rem, env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(21, 37, 28, 0.84) 0%, rgba(21, 37, 28, 0.32) 55%, transparent 100%);
+      text-align: center;
+    }
+    .gate-cta .script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 34px;
+      color: var(--oro-claro);
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+    .gate-cta .sub {
+      margin: 0;
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(252, 249, 243, 0.8);
+    }
+
+    /* ---------- Fondos editoriales ---------- */
+    .sec { position: relative; padding: 62px 24px; text-align: center; }
+    .bg-rosas {
+      background-color: var(--marfil);
+      background-image: url('assets/marco-olivo-rosas.jpg');
+      background-size: 100% auto;
+      background-repeat: repeat-y;
+      background-position: top center;
+    }
+    .bg-rosas::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(252, 249, 243, 0.2) 0%, rgba(252, 249, 243, 0.72) 22%, rgba(252, 249, 243, 0.72) 78%, rgba(252, 249, 243, 0.2) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-rosas > :not(.abs) { position: relative; z-index: 1; }
+
+    .bg-papel {
+      background-color: var(--marfil);
+      background-image: url('assets/textura-papel.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .bg-papel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(252, 249, 243, 0.45);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-papel > :not(.abs) { position: relative; z-index: 1; }
+
+    .bg-olivo {
+      background: radial-gradient(110% 60% at 50% 0%, #2A4837 0%, #1C3225 55%, #132219 100%);
+      color: var(--marfil);
+    }
+
+    /* ---------- Tipografía y utilidades ---------- */
+    .kicker {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--oro-oscuro);
+    }
+    .bg-olivo .kicker { color: var(--oro-claro); }
+    .script-title {
+      margin: 6px 0 0;
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      font-weight: 400;
+      line-height: 1.02;
+      color: var(--olivo);
+    }
+    .oro-text {
+      background: var(--oro-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .serif-italic {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.45;
+      color: rgba(31, 54, 41, 0.84);
+    }
+    .bg-olivo .serif-italic { color: rgba(252, 249, 243, 0.9); }
+    .filete {
+      width: 92px;
+      height: 1px;
+      margin: 16px auto;
+      background: linear-gradient(90deg, transparent, var(--oro), transparent);
+    }
+    .card {
+      background: rgba(255, 253, 249, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(197, 158, 74, 0.42);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 22px 46px -24px rgba(21, 37, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .arch-card {
+      border: 1px solid rgba(231, 206, 142, 0.45);
+      border-radius: 175px 175px 24px 24px;
+      padding: 52px 26px 34px;
+      background: rgba(15, 28, 20, 0.42);
+      box-shadow: inset 0 0 0 6px rgba(28, 50, 37, 0.6), inset 0 0 0 7px rgba(231, 206, 142, 0.2);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-family: 'Cinzel', serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-oro {
+      background: var(--oro-grad);
+      color: var(--olivo-profundo);
+      box-shadow: 0 10px 24px -8px rgba(142, 109, 40, 0.8);
+    }
+    .btn-olivo {
+      background: linear-gradient(160deg, #274433 0%, #16281E 100%);
+      color: var(--marfil);
+      box-shadow: 0 12px 26px -10px rgba(21, 37, 28, 0.7);
+    }
+    .btn-linea {
+      background: rgba(252, 249, 243, 0.85);
+      border: 1px solid rgba(197, 158, 74, 0.8);
+      color: var(--olivo);
+    }
+    .w-full { width: 100%; }
+
+    /* ---------- Hero & Quick Access ---------- */
+    .hero { padding: 54px 24px 44px; }
+    .hero-emblem {
+      width: 196px;
+      margin: 0 auto 6px;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+    .hero-names {
+      margin: 4px 0 0;
+      font-family: 'Great Vibes', cursive;
+      font-size: 62px;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .hero-date {
+      margin: 12px 0 0;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      color: var(--oro-oscuro);
+    }
+    .music-bar {
+      margin: 24px auto 0;
+      background: linear-gradient(135deg, #223B2D 0%, #172A1F 100%);
+      border: 1px solid rgba(231, 206, 142, 0.45);
+      border-radius: 18px;
+      padding: 13px 16px;
+      color: var(--marfil);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      box-shadow: 0 18px 34px -16px rgba(21, 37, 28, 0.65);
+    }
+    .play-orb {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: var(--oro-grad);
+      color: var(--olivo-profundo);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .quick-grid {
+      margin: 26px 0 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .q-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--olivo);
+      text-decoration: none;
+    }
+    .q-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 158, 74, 0.6);
+      background: rgba(255, 255, 255, 0.92);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px -10px rgba(31, 54, 41, 0.35);
+    }
+    .q-btn span {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- Tarjeta de Pase Personalizado ---------- */
+    .pass-banner {
+      margin-top: 24px;
+      background: linear-gradient(145deg, rgba(255, 253, 248, 0.96), rgba(246, 240, 226, 0.96));
+      border: 1.5px solid var(--oro);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 16px 34px -18px rgba(31, 54, 41, 0.35), inset 0 0 0 4px #FCF9F3, inset 0 0 0 5px rgba(197, 158, 74, 0.35);
+    }
+    .pass-name {
+      margin: 6px 0 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--olivo);
+      line-height: 1.15;
+    }
+    .pass-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: var(--olivo);
+      color: var(--oro-claro);
+      font-family: 'Cinzel', serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+    }
+
+    /* ---------- Countdown & Calendario Febrero 2027 ---------- */
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .cd-box {
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid rgba(197, 158, 74, 0.45);
+      border-radius: 16px;
+      padding: 14px 6px;
+    }
+    .cd-num {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--olivo);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-lbl {
+      margin-top: 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--oro-oscuro);
+      text-transform: uppercase;
+    }
+    .cal-card {
+      margin: 26px auto 0;
+      background: rgba(255, 253, 248, 0.94);
+      border: 1px solid rgba(197, 158, 74, 0.55);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 22px 44px -22px rgba(21, 37, 28, 0.35);
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px 2px;
+      margin-top: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--olivo);
+    }
+    .cal-dow {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--oro-oscuro);
+      padding-bottom: 6px;
+    }
+    .cal-day {
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+    }
+    .cal-day.marked {
+      background: var(--olivo);
+      color: var(--oro-claro);
+      font-weight: 700;
+      box-shadow: 0 0 0 3px rgba(197, 158, 74, 0.55);
+    }
+
+    /* ---------- Padres & Padrinos ---------- */
+    .fam-group { margin-top: 20px; }
+    .fam-role {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--oro-oscuro);
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+    .fam-name {
+      margin: 2px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--olivo);
+      line-height: 1.3;
+    }
+
+    /* ---------- Galería ---------- */
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .polaroid {
+      background: #FFFDF9;
+      padding: 8px 8px 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(231, 206, 142, 0.5);
+      box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+    .gal-slot {
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #F5EFE2 0%, #EAE1CE 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      color: var(--oro-oscuro);
+      border: 1px dashed rgba(197, 158, 74, 0.6);
+    }
+    .gal-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .polaroid p {
+      margin: 10px 0 0;
+      font-family: 'Great Vibes', cursive;
+      font-size: 23px;
+      color: var(--olivo);
+    }
+
+    /* ---------- Mesa de Regalos ---------- */
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #FAF6ED;
+      border: 1px solid rgba(197, 158, 74, 0.35);
+      text-align: left;
+      margin-top: 10px;
+    }
+    .copy-row small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--oro-oscuro);
+      text-transform: uppercase;
+    }
+    .copy-row strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 14px;
+      color: var(--olivo);
+      word-break: break-all;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      border: none;
+      border-radius: 999px;
+      background: var(--olivo);
+      color: var(--oro-claro);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    /* ---------- Formulario RSVP ---------- */
+    .campo {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(197, 158, 74, 0.5);
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--olivo-profundo);
+      outline: none;
+    }
+    .campo:focus { border-color: var(--olivo); box-shadow: 0 0 0 3px rgba(197, 158, 74, 0.2); }
+    .lbl {
+      display: block;
+      text-align: left;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oro-oscuro);
+      margin-bottom: 6px;
+    }
+    .radio-row { display: flex; gap: 10px; }
+    .radio-opt {
+      flex: 1;
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(197, 158, 74, 0.55);
+      background: #fff;
+      color: var(--olivo);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .radio-opt.active { background: var(--olivo); color: var(--oro-claro); border-color: var(--olivo); }
+
+    /* ---------- Botón flotante de música ---------- */
+    .fab-music {
+      position: fixed;
+      right: max(14px, calc(50% - 226px));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 40;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--oro);
+      background: rgba(252, 249, 243, 0.95);
+      color: var(--olivo);
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      box-shadow: 0 12px 28px -8px rgba(15, 28, 20, 0.55);
+      cursor: pointer;
+    }
+    footer {
+      background: #121F17;
+      padding: 34px 24px 84px;
+      text-align: center;
+      color: rgba(252, 249, 243, 0.65);
+    }
+    footer a.brand {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--oro-claro);
+      text-decoration: none;
+    }
+    footer a.brand:hover { text-decoration: underline; }
+    @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(231, 206, 142, 0.55); } 100% { box-shadow: 0 0 0 16px rgba(231, 206, 142, 0); } }
+    .pulso { animation: pulso 2s ease-out infinite; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- SOBRE 3D DE APERTURA -->
+    <div class="gate" id="gate" role="button" tabindex="0" aria-label="Tocar para abrir la invitación de Sam y Edita">
+      <img src="assets/sobre-sam-edita.jpg" alt="Sobre de invitación de boda Sam y Edita con sello dorado S y E" />
+      <div class="gate-cta">
+        <p class="script">Con la bendición de Dios</p>
+        <button type="button" class="btn btn-oro pulso" id="btnAbrir">TOCAR PARA ABRIR</button>
+        <p class="sub">Boda de Sam &amp; Edita · 6 de febrero de 2027</p>
+      </div>
+    </div>
+
+    <main>
+      <!-- PORTADA / HERO -->
+      <header class="sec bg-rosas hero">
+        <p class="kicker">CON LA BENDICIÓN DE DIOS</p>
+        <img src="assets/aros-boda-oro.jpg" alt="Aros de matrimonio con cruz sutil y ramas de olivo" class="hero-emblem" />
+        <p class="kicker" style="margin-top:4px;">NUESTRA BODA</p>
+        <h1 class="hero-names oro-text">Sam &amp; Edita</h1>
+        <p class="hero-date">06 · FEBRERO · 2027</p>
+        <p class="serif-italic" style="margin:8px auto 0; max-width:320px;">
+          «Por tanto, lo que Dios juntó, no lo separe el hombre.»<br />
+          <span style="font-size:14px; font-style:normal; letter-spacing:0.14em; color:var(--oro-oscuro);">MATEO 19:6</span>
+        </p>
+
+        <!-- TARJETA DINÁMICA DE PASE PERSONALIZADO (?invitado=...&pases=...) -->
+        <div class="pass-banner" id="passBanner">
+          <p class="kicker" id="passKicker">INVITACIÓN ESPECIAL</p>
+          <p class="pass-name" id="passName">Apreciado Invitado</p>
+          <p class="serif-italic" id="passSub" style="margin:0; font-size:17px;">
+            Nos alegrará muchísimo compartir este día bendecido contigo
+          </p>
+          <span class="pass-pill" id="passPill" style="display:none;"></span>
+        </div>
+
+        <!-- REPRODUCTOR DE MÚSICA -->
+        <div class="music-bar">
+          <button type="button" class="play-orb" id="btnPlayHero" aria-label="Reproducir o pausar música">
+            <svg id="icoPlayHero" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:9.5px; letter-spacing:0.2em; color:var(--oro-claro); font-weight:700;">NUESTRA CANCIÓN</div>
+            <div id="songTitle" style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Sam &amp; Edita · Melodía de boda</div>
+          </div>
+        </div>
+
+        <!-- ACCESOS RÁPIDOS SOBRIOS (SIN ÍCONOS DE ALCOHOL) -->
+        <nav class="quick-grid" aria-label="Accesos rápidos">
+          <a href="#ceremonia" class="q-btn">
+            <span class="q-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M9.5 4.5h5M6 21V11l6-4 6 4v10M10 21v-5h4v5M3 21h18"/></svg>
+            </span>
+            <span>Ceremonia</span>
+          </a>
+          <a href="#recepcion" class="q-btn">
+            <span class="q-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </span>
+            <span>Recepción</span>
+          </a>
+          <a href="#regalos" class="q-btn">
+            <span class="q-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 001 1h12a1 1 0 001-1v-8M7.5 8a2.5 2.5 0 110-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 110 5"/></svg>
+            </span>
+            <span>Regalos</span>
+          </a>
+          <a href="#confirmar" class="q-btn">
+            <span class="q-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.8-5.2"/></svg>
+            </span>
+            <span>Confirmar</span>
+          </a>
+        </nav>
+      </header>
+
+      <!-- VERSÍCULO BÍBLICO PRINCIPAL -->
+      <section class="sec bg-olivo" aria-label="Versículo bíblico">
+        <div class="arch-card">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E7CE8E" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M7 8h10"/></svg>
+          <p class="kicker" style="margin-top:12px;">NUESTRO PROPÓSITO EN DIOS</p>
+          <div class="filete"></div>
+          <p class="serif-italic" style="margin:0; font-size:22px;">
+            «Uno solo puede ser vencido, pero dos podrán resistir. Y además, la cuerda de tres hilos no se rompe fácilmente.»
+          </p>
+          <p class="kicker" style="margin-top:14px; font-size:11px;">ECLESIASTÉS 4:12</p>
+        </div>
+      </section>
+
+      <!-- RESERVA LA FECHA & CUENTA REGRESIVA -->
+      <section class="sec bg-papel" aria-label="Cuenta regresiva y calendario">
+        <p class="kicker">¡PREPÁRATE! SOLO FALTAN…</p>
+        <h2 class="script-title">Reserva la Fecha</h2>
+        <p class="serif-italic" style="margin:6px 0 0;">Sábado 6 de febrero de 2027 · 3:00 p. m.</p>
+
+        <div class="cd-grid" id="countdown" role="timer" aria-live="off">
+          <div class="cd-box"><div class="cd-num" id="cdD">--</div><div class="cd-lbl">Días</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdH">--</div><div class="cd-lbl">Horas</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdM">--</div><div class="cd-lbl">Min</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdS">--</div><div class="cd-lbl">Seg</div></div>
+        </div>
+
+        <!-- Calendario Febrero 2027 -->
+        <div class="cal-card">
+          <p class="kicker" style="letter-spacing:0.3em;">FEBRERO 2027</p>
+          <div class="cal-grid">
+            <div class="cal-dow">D</div><div class="cal-dow">L</div><div class="cal-dow">M</div><div class="cal-dow">M</div><div class="cal-dow">J</div><div class="cal-dow">V</div><div class="cal-dow">S</div>
+            <!-- Febrero 2027 empieza en Lunes (1 hueco en Domingo) -->
+            <div></div>
+            <div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day marked">6</div>
+            <div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div>
+            <div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div>
+            <div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div>
+            <div class="cal-day">28</div>
+          </div>
+          <p class="serif-italic" style="margin:14px 0 0; font-size:17px;">Sam &amp; Edita · Ceremonia 3:00 p. m.</p>
+        </div>
+
+        <div style="margin-top:20px; display:flex; flex-direction:column; gap:10px;">
+          <a id="btnGcal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-olivo w-full">GUARDAR EN GOOGLE CALENDAR</a>
+          <button type="button" id="btnICS" class="btn btn-linea w-full">DESCARGAR RECORDATORIO .ICS</button>
+        </div>
+      </section>
+
+      <!-- PADRES Y PADRINOS -->
+      <section class="sec bg-rosas" aria-label="Padres y padrinos">
+        <p class="kicker">CON LA BENDICIÓN DE DIOS Y DE</p>
+        <h2 class="script-title">Nuestra Familia</h2>
+
+        <div class="card" style="margin-top:22px;">
+          <div class="fam-group" style="margin-top:0;">
+            <p class="fam-role">Padres del Novio</p>
+            <p class="fam-name">Oswaldo Acosta Santisteban</p>
+            <p class="fam-name">Elsa Gavina Acosta Abanto</p>
+          </div>
+          <div class="filete"></div>
+          <div class="fam-group">
+            <p class="fam-role">Padres de la Novia</p>
+            <p class="fam-name">Genaro Flores Suxe</p>
+            <p class="fam-name">Rocina Bellodas More</p>
+          </div>
+          <div class="filete"></div>
+          <div class="fam-group">
+            <p class="fam-role">Padrinos de Matrimonio Religioso y Aros</p>
+            <p class="fam-name">Willy Alexander Silva Samillan<br />y Karla Maribel Bueno Senador</p>
+          </div>
+          <div class="filete"></div>
+          <div class="fam-group">
+            <p class="fam-role">Padrinos de Matrimonio Civil</p>
+            <p class="fam-name">Javier Ars Lujan Alfaro<br />y Erika Saraí Flores Bellodas</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CEREMONIA Y RECEPCIÓN -->
+      <section id="ceremonia" class="sec bg-papel" aria-label="Ceremonia y recepción">
+        <p class="kicker">¿CUÁNDO Y DÓNDE?</p>
+        <h2 class="script-title">Ceremonia &amp; Recepción</h2>
+
+        <!-- Ceremonia Religiosa -->
+        <div class="card" style="margin-top:22px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8E6D28" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v5M9.5 4.5h5M6 21V11l6-4 6 4v10M10 21v-5h4v5M3 21h18"/></svg>
+          <p class="kicker" style="margin-top:10px;">CEREMONIA RELIGIOSA · 3:00 P. M.</p>
+          <h3 style="margin:8px 0 4px; font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--olivo);">Iglesia Los Andes</h3>
+          <p style="margin:0; font-size:14px; color:#3B4A40;">Huayna Cápac 1366, La Victoria</p>
+          <div style="margin-top:18px; display:flex; flex-direction:column; gap:8px;">
+            <a id="mapsCeremonia" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-olivo w-full">VER UBICACIÓN EN GOOGLE MAPS</a>
+            <button type="button" class="btn btn-linea w-full" data-copy="Iglesia Los Andes - Huayna Cápac 1366, La Victoria">COPIAR DIRECCIÓN</button>
+          </div>
+        </div>
+
+        <!-- Recepción -->
+        <div id="recepcion" class="card" style="margin-top:18px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8E6D28" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="13.5" r="5.5"/><circle cx="15" cy="11" r="5.5"/></svg>
+          <p class="kicker" style="margin-top:10px;">RECEPCIÓN · 6:30 P. M.</p>
+          <h3 style="margin:8px 0 4px; font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--olivo);">Tres Raíces – Pomalca</h3>
+          <p style="margin:0; font-size:14px; color:#3B4A40;">Referencia: Villa Boro</p>
+          <div style="margin-top:18px; display:flex; flex-direction:column; gap:8px;">
+            <a id="mapsRecepcion" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-olivo w-full">VER UBICACIÓN EN GOOGLE MAPS</a>
+            <button type="button" class="btn btn-linea w-full" data-copy="Tres Raíces – Pomalca (Referencia: Villa Boro) https://maps.app.goo.gl/31mAGwAZ1TsPknYj6?g_st=aw">COPIAR ENLACE DE UBICACIÓN</button>
+          </div>
+        </div>
+
+        <!-- Vestimenta -->
+        <div class="card" style="margin-top:18px;">
+          <p class="kicker">CÓDIGO DE VESTIMENTA</p>
+          <h3 id="vestimentaEstilo" style="margin:8px 0 6px; font-family:'Great Vibes',cursive; font-size:40px; font-weight:400; color:var(--olivo);">Formal / Elegante</h3>
+          <p id="vestimentaNota" class="serif-italic" style="margin:0; font-size:18px;">Agradecemos asistir con vestimenta formal y sobria acorde a la ocasión.</p>
+        </div>
+      </section>
+
+      <!-- GALERÍA DE FOTOS (LISTA PARA FOTOS DE LOS NOVIOS) -->
+      <section class="sec bg-olivo" aria-label="Galería de los novios">
+        <p class="kicker">NUESTRA HISTORIA EN IMÁGENES</p>
+        <h2 class="script-title oro-text">Nuestros Momentos</h2>
+        <p class="serif-italic" style="margin:8px auto 0; max-width:320px;">
+          «El amor es paciente, es bondadoso… Todo lo disculpa, todo lo cree, todo lo espera, todo lo soporta.» — 1 Corintios 13:4-7
+        </p>
+        <div class="gal-grid" id="galGrid"></div>
+      </section>
+
+      <!-- MESA DE REGALOS Y AVISO SOLO ADULTOS -->
+      <section id="regalos" class="sec bg-rosas" aria-label="Mesa de regalos y aviso solo adultos">
+        <p class="kicker">UN DETALLE DE CARIÑO</p>
+        <h2 class="script-title">Mesa de Regalos</h2>
+        <p class="serif-italic" style="margin:8px auto 0; max-width:340px;">
+          Tu presencia y tus oraciones son nuestro mayor regalo. Si deseas bendecir nuestro nuevo hogar con un presente, puedes hacerlo aquí:
+        </p>
+
+        <div class="card" style="margin-top:20px;">
+          <div class="copy-row" style="margin-top:0;">
+            <div>
+              <small>Cuenta Bancaria (BCP)</small>
+              <strong>30505054446088</strong>
+            </div>
+            <button type="button" class="copy-btn" data-copy="30505054446088">Copiar</button>
+          </div>
+          <div class="copy-row">
+            <div>
+              <small>CCI</small>
+              <strong>00230510505444608818</strong>
+            </div>
+            <button type="button" class="copy-btn" data-copy="00230510505444608818">Copiar</button>
+          </div>
+          <div class="copy-row">
+            <div>
+              <small>Yape</small>
+              <strong>950 551 698</strong>
+            </div>
+            <button type="button" class="copy-btn" data-copy="950551698">Copiar</button>
+          </div>
+          <div id="qrWrap" style="display:none; margin-top:14px;">
+            <img id="qrImg" alt="Código QR Yape" style="width:170px; border-radius:12px; border:1px solid var(--oro);" />
+          </div>
+          <div class="filete"></div>
+          <div class="copy-row" style="margin-top:0;">
+            <div>
+              <small>Regalos físicos · Dirección</small>
+              <strong>Av. Santa Victoria 896</strong>
+            </div>
+            <button type="button" class="copy-btn" data-copy="Av. Santa Victoria 896">Copiar</button>
+          </div>
+        </div>
+
+        <!-- AVISO SOLO ADULTOS (TEXTO EXACTO) -->
+        <div class="card" style="margin-top:18px; background:linear-gradient(150deg, #21392B, #16281E); color:var(--marfil); border-color:rgba(231,206,142,0.5);">
+          <p class="kicker" style="color:var(--oro-claro);">CELEBRACIÓN SOLO ADULTOS</p>
+          <div class="filete"></div>
+          <p class="serif-italic" style="margin:0; font-size:20px; color:var(--marfil);">
+            «Amamos a los pequeños, pero en esta ocasión hemos preparado una celebración especial solo para adultos. ¡Gracias por comprendernos!»
+          </p>
+        </div>
+      </section>
+
+      <!-- CONFIRMACIÓN DE ASISTENCIA (RSVP) -->
+      <section id="confirmar" class="sec bg-papel" aria-label="Confirmar asistencia">
+        <p class="kicker">CONFIRMA TU ASISTENCIA</p>
+        <h2 class="script-title">Acompáñanos</h2>
+        <p class="serif-italic" style="margin:6px 0 0;">Será una gran bendición contar contigo en este día</p>
+
+        <div class="card" style="margin-top:20px;">
+          <form id="rsvpForm" style="display:flex; flex-direction:column; gap:14px;" novalidate>
+            <div>
+              <label class="lbl" for="rsvpNombre">Nombre o familia</label>
+              <input id="rsvpNombre" class="campo" type="text" placeholder="Ej. Familia Pérez Mendoza" required />
+            </div>
+
+            <div>
+              <span class="lbl">¿Asistirás?</span>
+              <div class="radio-row">
+                <button type="button" class="radio-opt active" data-asiste="si">Sí, asistiré</button>
+                <button type="button" class="radio-opt" data-asiste="no">No podré</button>
+              </div>
+            </div>
+
+            <div id="pasesWrap">
+              <label class="lbl" for="rsvpPases">Pases a confirmar</label>
+              <select id="rsvpPases" class="campo"></select>
+            </div>
+
+            <div>
+              <label class="lbl" for="rsvpDeseo">Bendición o mensaje para los novios (opcional)</label>
+              <textarea id="rsvpDeseo" class="campo" rows="3" placeholder="Escribe un deseo de bendición para Sam y Edita…" style="resize:none;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-olivo w-full">ENVIAR CONFIRMACIÓN POR WHATSAPP</button>
+            <button type="button" id="btnCopyRsvp" style="background:none; border:none; color:var(--olivo); font-size:12px; text-decoration:underline; cursor:pointer;">Copiar mensaje</button>
+            <p id="rsvpStatus" style="margin:0; font-size:12.5px; font-weight:600; color:var(--olivo); display:none;" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- CIERRE -->
+      <section class="sec bg-rosas" style="padding-bottom:52px;" aria-label="Agradecimiento final">
+        <img src="assets/aros-boda-oro.jpg" alt="Aros dorados de matrimonio" style="width:210px; mix-blend-mode:multiply;" />
+        <p class="script-title" style="margin-top:6px;">¡Los esperamos!</p>
+        <p class="serif-italic" style="margin:8px auto 0; max-width:310px;">
+          Gracias por ser parte de este capítulo que Dios escribe en nuestras vidas.
+        </p>
+        <p class="kicker" style="margin-top:16px;">SAM &amp; EDITA · 6 DE FEBRERO DE 2027</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="filete" style="margin-top:0;"></div>
+      <a class="brand" id="footerBrand" href="https://wa.me/51969277412" target="_blank" rel="noopener noreferrer">
+        Diseñado por CyP Invitaciones
+      </a>
+    </footer>
+
+    <button type="button" class="fab-music" id="fabMusic" aria-label="Reproducir o pausar música">MÚSICA</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    const C = window.BODA_CONFIG
+
+    // 1. Parámetros de pases personalizados (?invitado=...&pases=...)
+    const qs = new URLSearchParams(window.location.search)
+    const invitadoParam = (qs.get('invitado') || '').trim()
+    const pasesParam = Math.max(0, parseInt(qs.get('pases') || '0', 10) || 0)
+
+    if (invitadoParam) {
+      document.getElementById('passKicker').textContent = 'INVITACIÓN ESPECIAL PARA'
+      document.getElementById('passName').textContent = invitadoParam
+      document.getElementById('rsvpNombre').value = invitadoParam
+    }
+    if (pasesParam > 0) {
+      const pill = document.getElementById('passPill')
+      pill.style.display = 'inline-block'
+      pill.textContent = pasesParam === 1 ? '1 PASE RESERVADO EN TU HONOR' : `${pasesParam} PASES RESERVADOS EN SU HONOR`
+      document.getElementById('passSub').textContent = 'Hemos reservado con mucho cariño:'
+    }
+
+    // Llenar selector de pases en RSVP
+    const selPases = document.getElementById('rsvpPases')
+    const maxPases = pasesParam > 0 ? pasesParam : 6
+    for (let i = 1; i <= maxPases; i++) {
+      const opt = document.createElement('option')
+      opt.value = i
+      opt.textContent = i === 1 ? '1 pase' : `${i} pases`
+      if (pasesParam > 0 && i === pasesParam) opt.selected = true
+      selPases.appendChild(opt)
+    }
+
+    // 2. Enlaces dinámicos desde config.js
+    document.getElementById('mapsCeremonia').href = C.ceremonia.mapsUrl
+    document.getElementById('mapsRecepcion').href = C.recepcion.mapsUrl
+    document.getElementById('vestimentaEstilo').textContent = C.vestimenta.estilo
+    document.getElementById('vestimentaNota').textContent = C.vestimenta.nota
+    document.getElementById('songTitle').textContent = C.musica.subtitulo
+    const waBrandMsg = encodeURIComponent('Hola CyP Invitaciones, vi la invitación de boda de Sam y Edita y me encantó. Quisiera información para mi evento.')
+    document.getElementById('footerBrand').href = `${C.disenoUrl}?text=${waBrandMsg}`
+
+    if (C.regalos.qrYapeSrc) {
+      document.getElementById('qrWrap').style.display = 'block'
+      document.getElementById('qrImg').src = C.regalos.qrYapeSrc
+    }
+
+    // 3. Galería (fotos reales o espacios elegantes listos)
+    const galGrid = document.getElementById('galGrid')
+    galGrid.innerHTML = C.galeria.map((g, i) => `
+      <div class="polaroid" style="transform: rotate(${i % 2 === 0 ? '-1.2deg' : '1.2deg'});">
+        <div class="gal-slot">
+          ${g.src
+            ? `<img src="${g.src}" alt="${g.caption}" loading="lazy" />`
+            : `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg><span style="margin-top:8px; font-size:11px; font-weight:600; letter-spacing:0.06em;">${g.etiqueta}</span>`}
+        </div>
+        <p>${g.caption}</p>
+      </div>
+    `).join('')
+
+    // 4. Audio y apertura del sobre
+    const audio = C.musica.src ? new Audio(C.musica.src) : null
+    if (audio) { audio.loop = true; audio.preload = 'auto' }
+    let playing = false
+
+    const btnPlayHero = document.getElementById('btnPlayHero')
+    const icoPlayHero = document.getElementById('icoPlayHero')
+    const fabMusic = document.getElementById('fabMusic')
+
+    function syncAudioUI() {
+      icoPlayHero.innerHTML = playing
+        ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'
+        : '<path d="M8 5v14l11-7z"/>'
+      fabMusic.textContent = playing ? 'PAUSAR' : 'MÚSICA'
+    }
+
+    function toggleAudio() {
+      if (!audio) return
+      if (audio.paused) {
+        audio.play().then(() => { playing = true; syncAudioUI() }).catch(() => {})
+      } else {
+        audio.pause(); playing = false; syncAudioUI()
+      }
+    }
+    btnPlayHero.addEventListener('click', toggleAudio)
+    fabMusic.addEventListener('click', toggleAudio)
+
+    const gate = document.getElementById('gate')
+    document.body.style.overflow = 'hidden'
+    function abrirSobre() {
+      if (gate.classList.contains('opening')) return
+      gate.classList.add('opening')
+      document.body.style.overflow = ''
+      if (audio) {
+        audio.play().then(() => { playing = true; syncAudioUI() }).catch(() => {})
+        fabMusic.style.display = 'inline-flex'
+      }
+      setTimeout(() => gate.classList.add('gone'), 1050)
+    }
+    gate.addEventListener('click', abrirSobre)
+    document.getElementById('btnAbrir').addEventListener('click', (e) => { e.stopPropagation(); abrirSobre() })
+
+    // 5. Cuenta regresiva al 6 de febrero de 2027, 3:00 p. m. Perú
+    const targetMs = new Date(C.fecha.iso).getTime()
+    function tick() {
+      const diff = Math.max(0, targetMs - Date.now())
+      const d = Math.floor(diff / 86400000)
+      const h = Math.floor((diff % 86400000) / 3600000)
+      const m = Math.floor((diff % 3600000) / 60000)
+      const s = Math.floor((diff % 60000) / 1000)
+      document.getElementById('cdD').textContent = String(d).padStart(2, '0')
+      document.getElementById('cdH').textContent = String(h).padStart(2, '0')
+      document.getElementById('cdM').textContent = String(m).padStart(2, '0')
+      document.getElementById('cdS').textContent = String(s).padStart(2, '0')
+    }
+    tick()
+    setInterval(tick, 1000)
+
+    // 6. Google Calendar & .ICS (3:00 p. m. Perú = 20:00 UTC)
+    const gp = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: 'Boda de Sam & Edita',
+      dates: '20270206T200000Z/20270207T030000Z',
+      details: 'Ceremonia Religiosa 3:00 p. m. en Iglesia Los Andes (Huayna Cápac 1366, La Victoria). Recepción 6:30 p. m. en Tres Raíces – Pomalca (Ref. Villa Boro).',
+      location: 'Iglesia Los Andes, Huayna Cápac 1366, La Victoria',
+      ctz: 'America/Lima',
+    })
+    document.getElementById('btnGcal').href = `https://calendar.google.com/calendar/render?${gp.toString()}`
+
+    document.getElementById('btnICS').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CyP Invitaciones//Boda Sam y Edita//ES',
+        'BEGIN:VEVENT', 'DTSTART:20270206T200000Z', 'DTEND:20270207T030000Z',
+        'SUMMARY:Boda de Sam & Edita',
+        'LOCATION:Iglesia Los Andes, Huayna Cápac 1366, La Victoria',
+        'DESCRIPTION:Ceremonia 3:00 p. m. Iglesia Los Andes. Recepción 6:30 p. m. Tres Raíces – Pomalca (Villa Boro).',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n')
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' })
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(blob)
+      a.download = 'Boda-Sam-y-Edita-2027.ics'
+      a.click()
+      URL.revokeObjectURL(a.href)
+    })
+
+    // 7. Botones copiar (cuentas, dirección, enlaces)
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const orig = btn.textContent
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy)
+          btn.textContent = '✓ Copiado'
+          setTimeout(() => { btn.textContent = orig }, 2000)
+        } catch {}
+      })
+    })
+
+    // 8. RSVP WhatsApp
+    let asiste = 'si'
+    document.querySelectorAll('[data-asiste]').forEach(b => {
+      b.addEventListener('click', () => {
+        asiste = b.dataset.asiste
+        document.querySelectorAll('[data-asiste]').forEach(x => x.classList.toggle('active', x.dataset.asiste === asiste))
+        document.getElementById('pasesWrap').style.display = asiste === 'si' ? 'block' : 'none'
+      })
+    })
+
+    function buildRsvpMsg() {
+      const nom = document.getElementById('rsvpNombre').value.trim()
+      const pas = selPases.value
+      const des = document.getElementById('rsvpDeseo').value.trim()
+      let msg = asiste === 'si'
+        ? `Hola Sam y Edita, soy ${nom}. Confirmo con alegría nuestra asistencia a su boda el sábado 6 de febrero de 2027.\nPases confirmados: ${pas}`
+        : `Hola Sam y Edita, soy ${nom}. Lamentablemente no podremos asistir a su boda, pero les deseamos muchas bendiciones en su matrimonio.`
+      if (des) msg += `\nMensaje: ${des}`
+      return msg
+    }
+
+    const rsvpStatus = document.getElementById('rsvpStatus')
+    function showRsvpStatus(t) {
+      rsvpStatus.textContent = t
+      rsvpStatus.style.display = 'block'
+      setTimeout(() => { rsvpStatus.style.display = 'none' }, 3200)
+    }
+
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault()
+      if (!document.getElementById('rsvpNombre').value.trim()) {
+        showRsvpStatus('Por favor, escribe tu nombre o apellido para confirmar.')
+        return
+      }
+      const msg = buildRsvpMsg()
+      showRsvpStatus('Abriendo WhatsApp con tu confirmación…')
+      window.open(`https://wa.me/${C.whatsappRSVP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener')
+    })
+
+    document.getElementById('btnCopyRsvp').addEventListener('click', async () => {
+      if (!document.getElementById('rsvpNombre').value.trim()) {
+        showRsvpStatus('Escribe tu nombre primero para copiar el mensaje.')
+        return
+      }
+      await navigator.clipboard.writeText(buildRsvpMsg())
+      showRsvpStatus('Mensaje copiado. Ya puedes pegarlo en WhatsApp.')
+    })
+  </script>
+</body>
+</html>
