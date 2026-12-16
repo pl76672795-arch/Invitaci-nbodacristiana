@@ -1,6 +1,7 @@
 {
-  "cleanUrls": true,
   "rewrites": [
-    { "source": "/pases", "destination": "/pases.html" }
+    { "source": "/pases", "destination": "/index.html" },
+    { "source": "/pases.html", "destination": "/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
