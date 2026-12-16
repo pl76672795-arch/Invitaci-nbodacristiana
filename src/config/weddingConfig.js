@@ -62,7 +62,7 @@ export const WEDDING_CONFIG = {
       reference: 'Chiclayo, Perú',
       image: '/assets/iglesia-acuarela.jpg',
       mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=MMM+Movimiento+Misionero+Mundial+Los+Andes+Huayna+Capac+1366+La+Victoria+Chiclayo',
+        'https://maps.app.goo.gl/gVwxfKCy347MJAmr5?g_st=aw',
     },
     reception: {
       title: 'Recepción',
