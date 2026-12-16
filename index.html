@@ -6,6 +6,22 @@
   <meta name="theme-color" content="#1F3629" />
   <title>Sam &amp; Edita · Nuestra Boda · 6 de febrero de 2027</title>
   <meta name="description" content="Con la bendición de Dios te invitamos a celebrar nuestra boda: Sam & Edita. Sábado 6 de febrero de 2027, Iglesia Los Andes y Tres Raíces – Pomalca." />
+  <link rel="canonical" href="https://boda-sam-y-edita-2027.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Boda de Sam &amp; Edita" />
+  <meta property="og:locale" content="es_PE" />
+  <meta property="og:url" content="https://boda-sam-y-edita-2027.vercel.app/" />
+  <meta property="og:title" content="Boda de Sam &amp; Edita · 6 de febrero de 2027" />
+  <meta property="og:description" content="Con la bendición de Dios te invitamos a celebrar nuestra boda. Sábado 6 de febrero de 2027 · Iglesia Los Andes y Tres Raíces – Pomalca." />
+  <meta property="og:image" content="https://boda-sam-y-edita-2027.vercel.app/og-portada.jpg" />
+  <meta property="og:image:secure_url" content="https://boda-sam-y-edita-2027.vercel.app/og-portada.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Boda de Sam &amp; Edita · 6 de febrero de 2027" />
+  <meta name="twitter:description" content="Con la bendición de Dios te invitamos a celebrar nuestra boda. Sábado 6 de febrero de 2027." />
+  <meta name="twitter:image" content="https://boda-sam-y-edita-2027.vercel.app/og-portada.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F3629'/%3E%3Ccircle cx='25' cy='35' r='11' fill='none' stroke='%23E7CE8E' stroke-width='3.5'/%3E%3Ccircle cx='39' cy='35' r='11' fill='none' stroke='%23C59E4A' stroke-width='3.5'/%3E%3Cpath d='M32 10v11M28 14h8' stroke='%23E7CE8E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -584,10 +600,12 @@
 </head>
 <body>
   <div class="shell">
-    <!-- SOBRE 3D DE APERTURA -->
+    <!-- SOBRE 3D ANIMADO DE APERTURA -->
     <div class="gate" id="gate" role="button" tabindex="0" aria-label="Tocar para abrir la invitación de Sam y Edita">
       <img src="assets/sobre-sam-edita.jpg" alt="Sobre de invitación de boda Sam y Edita con sello dorado S y E" />
-      <div class="gate-cta">
+      <video id="gateVideo" src="assets/apertura-sobre.mp4" muted playsinline preload="auto" style="display:none;"></video>
+      <button type="button" id="btnSaltar" style="display:none; position:absolute; right:16px; top:max(1rem, env(safe-area-inset-top)); z-index:5; border-radius:999px; border:1px solid rgba(231,206,142,0.7); background:rgba(21,37,28,0.62); color:#FCF9F3; padding:6px 15px; font-family:'Plus Jakarta Sans',sans-serif; font-size:12.5px; font-weight:600; backdrop-filter:blur(6px); cursor:pointer;">Saltar →</button>
+      <div class="gate-cta" id="gateCta">
         <p class="script">Con la bendición de Dios</p>
         <button type="button" class="btn btn-oro pulso" id="btnAbrir">TOCAR PARA ABRIR</button>
         <p class="sub">Boda de Sam &amp; Edita · 6 de febrero de 2027</p>
@@ -683,20 +701,9 @@
           <div class="cd-box"><div class="cd-num" id="cdS">--</div><div class="cd-lbl">Seg</div></div>
         </div>
 
-        <!-- Calendario Febrero 2027 -->
-        <div class="cal-card">
-          <p class="kicker" style="letter-spacing:0.3em;">FEBRERO 2027</p>
-          <div class="cal-grid">
-            <div class="cal-dow">D</div><div class="cal-dow">L</div><div class="cal-dow">M</div><div class="cal-dow">M</div><div class="cal-dow">J</div><div class="cal-dow">V</div><div class="cal-dow">S</div>
-            <!-- Febrero 2027 empieza en Lunes (1 hueco en Domingo) -->
-            <div></div>
-            <div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day marked">6</div>
-            <div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div>
-            <div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div>
-            <div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div>
-            <div class="cal-day">28</div>
-          </div>
-          <p class="serif-italic" style="margin:14px 0 0; font-size:17px;">Sam &amp; Edita · Ceremonia 3:00 p. m.</p>
+        <!-- Calendario Animado Febrero 2027 con corazón dorado en el 6 -->
+        <div class="cal-card" style="padding:10px; overflow:hidden;">
+          <video src="assets/calendario-6.mp4" autoplay loop muted playsinline preload="auto" style="display:block; width:100%; border-radius:16px;" aria-label="Calendario de febrero 2027 con un corazón dorado encerrando el día 6"></video>
         </div>
 
         <div style="margin-top:20px; display:flex; flex-direction:column; gap:10px;">
@@ -762,13 +769,6 @@
             <a id="mapsRecepcion" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-olivo w-full">VER UBICACIÓN EN GOOGLE MAPS</a>
             <button type="button" class="btn btn-linea w-full" data-copy="Tres Raíces – Pomalca (Referencia: Villa Boro) https://maps.app.goo.gl/31mAGwAZ1TsPknYj6?g_st=aw">COPIAR ENLACE DE UBICACIÓN</button>
           </div>
-        </div>
-
-        <!-- Vestimenta -->
-        <div class="card" style="margin-top:18px;">
-          <p class="kicker">CÓDIGO DE VESTIMENTA</p>
-          <h3 id="vestimentaEstilo" style="margin:8px 0 6px; font-family:'Great Vibes',cursive; font-size:40px; font-weight:400; color:var(--olivo);">Formal / Elegante</h3>
-          <p id="vestimentaNota" class="serif-italic" style="margin:0; font-size:18px;">Agradecemos asistir con vestimenta formal y sobria acorde a la ocasión.</p>
         </div>
       </section>
 
@@ -929,8 +929,6 @@
     // 2. Enlaces dinámicos desde config.js
     document.getElementById('mapsCeremonia').href = C.ceremonia.mapsUrl
     document.getElementById('mapsRecepcion').href = C.recepcion.mapsUrl
-    document.getElementById('vestimentaEstilo').textContent = C.vestimenta.estilo
-    document.getElementById('vestimentaNota').textContent = C.vestimenta.nota
     document.getElementById('songTitle').textContent = C.musica.subtitulo
     const waBrandMsg = encodeURIComponent('Hola CyP Invitaciones, vi la invitación de boda de Sam y Edita y me encantó. Quisiera información para mi evento.')
     document.getElementById('footerBrand').href = `${C.disenoUrl}?text=${waBrandMsg}`
@@ -981,17 +979,48 @@
     fabMusic.addEventListener('click', toggleAudio)
 
     const gate = document.getElementById('gate')
+    const gateVideo = document.getElementById('gateVideo')
+    const gateCta = document.getElementById('gateCta')
+    const btnSaltar = document.getElementById('btnSaltar')
+    let gateStarted = false
+    let gateDone = false
     document.body.style.overflow = 'hidden'
-    function abrirSobre() {
-      if (gate.classList.contains('opening')) return
+
+    function finalizarSobre() {
+      if (gateDone) return
+      gateDone = true
       gate.classList.add('opening')
       document.body.style.overflow = ''
-      if (audio) {
-        audio.play().then(() => { playing = true; syncAudioUI() }).catch(() => {})
-        fabMusic.style.display = 'inline-flex'
-      }
+      if (audio) fabMusic.style.display = 'inline-flex'
       setTimeout(() => gate.classList.add('gone'), 1050)
     }
+
+    function abrirSobre() {
+      if (gateStarted) return
+      gateStarted = true
+      if (audio) {
+        audio.play().then(() => { playing = true; syncAudioUI() }).catch(() => {})
+      }
+      if (C.sobre.video && gateVideo) {
+        gateCta.style.display = 'none'
+        gateVideo.style.display = 'block'
+        btnSaltar.style.display = 'inline-block'
+        gateVideo.play().catch(() => finalizarSobre())
+      } else {
+        finalizarSobre()
+      }
+    }
+
+    if (gateVideo) {
+      gateVideo.addEventListener('timeupdate', () => {
+        if (gateVideo.duration && gateVideo.duration - gateVideo.currentTime <= 0.65) {
+          finalizarSobre()
+        }
+      })
+      gateVideo.addEventListener('ended', finalizarSobre)
+      gateVideo.addEventListener('error', finalizarSobre)
+    }
+    btnSaltar.addEventListener('click', (e) => { e.stopPropagation(); finalizarSobre() })
     gate.addEventListener('click', abrirSobre)
     document.getElementById('btnAbrir').addEventListener('click', (e) => { e.stopPropagation(); abrirSobre() })
 
