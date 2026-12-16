@@ -1,7 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Play, Pause, RotateCcw, Music2 } from 'lucide-react'
-import { WEDDING_CONFIG } from '../config/weddingConfig'
+import { Play, Pause, RotateCcw, SkipBack, SkipForward, Music2 } from 'lucide-react'
 import { CornerFiligree } from './SectionOrnament'
 
 function formatTime(sec) {
@@ -12,18 +11,25 @@ function formatTime(sec) {
 }
 
 export function VinylShowcase({
+  tracks,
+  trackIndex,
   isPlaying,
   currentTime,
   duration,
   onToggle,
   onRestart,
   onSeek,
+  onSelectTrack,
 }) {
+  const currentTrack = tracks[trackIndex] || tracks[0]
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0
+
+  const handlePrev = () => onSelectTrack((trackIndex - 1 + tracks.length) % tracks.length)
+  const handleNext = () => onSelectTrack((trackIndex + 1) % tracks.length)
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 26 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -40,25 +46,26 @@ export function VinylShowcase({
       </span>
 
       <h2 className="mt-2 font-display text-xl font-semibold uppercase tracking-[0.14em] text-olive-deep sm:text-2xl">
-        Escucha nuestra canción
+        Escucha nuestras canciones
       </h2>
-      <p className="mt-1 font-serif text-lg italic text-olive/80">
-        «{WEDDING_CONFIG.media.musicTitle}»
+      <p className="mt-1 font-serif text-lg italic text-olive/85">
+        «{currentTrack.title}»
+      </p>
+      <p className="font-sans text-[9.5px] uppercase tracking-[0.22em] text-gold-dark/90">
+        {currentTrack.subtitle}
       </p>
 
       {/* 3D Turntable + Vinyl Disc + Animated Tonearm */}
       <div className="relative mx-auto mt-7 flex h-56 w-56 items-center justify-center sm:h-64 sm:w-64">
-        {/* Soft golden glow while playing */}
         <motion.div
           animate={{
-            scale: isPlaying ? [1, 1.06, 1] : 1,
-            opacity: isPlaying ? [0.35, 0.6, 0.35] : 0.15,
+            scale: isPlaying ? [1, 1.07, 1] : 1,
+            opacity: isPlaying ? [0.35, 0.62, 0.35] : 0.15,
           }}
           transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
           className="pointer-events-none absolute inset-2 rounded-full bg-gold/30 blur-2xl"
         />
 
-        {/* Spinning Vinyl Record */}
         <div
           onClick={onToggle}
           role="button"
@@ -69,14 +76,10 @@ export function VinylShowcase({
             isPlaying ? 'animate-vinyl' : 'animate-vinyl-paused'
           }`}
         >
-          {/* Specular rotating light sheen */}
           <div className="vinyl-sheen pointer-events-none absolute inset-0 rounded-full" />
-
-          {/* Subtle golden outer ring */}
           <div className="pointer-events-none absolute inset-3 rounded-full border border-gold-light/20" />
-          <div className="pointer-events-none absolute inset-8 rounded-full border border-gold-light/10" />
+          <div className="pointer-events-none absolute inset-8 rounded-full border border-gold-light/12" />
 
-          {/* Center Ivory-Gold Label */}
           <div className="relative z-10 flex h-20 w-20 flex-col items-center justify-center rounded-full border-2 border-gold bg-gradient-to-br from-ivory via-cream to-gold-pale shadow-inner sm:h-24 sm:w-24">
             <span className="font-display text-[8px] font-semibold uppercase tracking-[0.22em] text-gold-dark">
               06 · 02 · 27
@@ -85,9 +88,8 @@ export function VinylShowcase({
               S &amp; E
             </span>
             <span className="mt-0.5 font-sans text-[7px] uppercase tracking-[0.2em] text-olive/70">
-              Edición Boda
+              Lado {trackIndex === 0 ? 'A' : 'B'}
             </span>
-            {/* Spindle hole */}
             <span className="absolute h-2.5 w-2.5 rounded-full border border-gold-dark/70 bg-olive-deep shadow-inner" />
           </div>
         </div>
@@ -100,49 +102,62 @@ export function VinylShowcase({
           className="pointer-events-none absolute -right-2 top-3 z-20 flex flex-col items-center"
           aria-hidden="true"
         >
-          {/* Tonearm base pivot */}
           <div className="flex h-8 w-8 items-center justify-center rounded-full border border-gold-light/80 bg-gradient-to-br from-gold-light via-gold to-gold-dark shadow-md">
             <div className="h-3 w-3 rounded-full bg-olive-deep" />
           </div>
-          {/* Tonearm shaft */}
           <div className="-mt-1 h-24 w-1.5 rounded-full bg-gradient-to-b from-gold-light via-gold to-gold-dark shadow" />
-          {/* Stylus cartridge */}
           <div className="-mt-1 h-5 w-3.5 rotate-12 rounded-sm border border-gold-light/70 bg-olive-deep shadow" />
         </motion.div>
       </div>
 
-      {/* Interactive Scrubber & Timestamps */}
-      <div className="mx-auto mt-6 max-w-xs">
-        <div className="relative flex items-center">
-          <input
-            type="range"
-            min={0}
-            max={duration || 100}
-            step={0.5}
-            value={currentTime}
-            onChange={(e) => onSeek(Number(e.target.value))}
-            aria-label="Progreso de la canción"
-            className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-parchment accent-gold-dark"
-            style={{
-              background: `linear-gradient(to right, #9B7830 ${progress}%, #E8DEC9 ${progress}%)`,
-            }}
-          />
-        </div>
+      {/* Track Switcher Pills */}
+      <div className="mx-auto mt-6 flex max-w-sm flex-wrap items-center justify-center gap-2">
+        {tracks.map((tr, idx) => (
+          <button
+            key={tr.id}
+            type="button"
+            onClick={() => onSelectTrack(idx)}
+            className={`rounded-full border px-3.5 py-1.5 font-sans text-[10px] font-semibold tracking-[0.08em] transition ${
+              idx === trackIndex
+                ? 'border-olive-deep bg-olive-deep text-gold-light shadow-sm'
+                : 'border-gold/35 bg-cream text-olive-deep hover:border-gold'
+            }`}
+          >
+            {idx + 1}. {tr.title}
+          </button>
+        ))}
+      </div>
+
+      {/* Interactive Scrubber */}
+      <div className="mx-auto mt-5 max-w-xs">
+        <input
+          type="range"
+          min={0}
+          max={duration || 100}
+          step={0.5}
+          value={currentTime}
+          onChange={(e) => onSeek(Number(e.target.value))}
+          aria-label="Progreso de la canción"
+          className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-parchment accent-gold-dark"
+          style={{
+            background: `linear-gradient(to right, #9B7830 ${progress}%, #E8DEC9 ${progress}%)`,
+          }}
+        />
         <div className="mt-1.5 flex justify-between font-mono text-[10px] text-olive/70">
           <span>{formatTime(currentTime)}</span>
           <span>{formatTime(duration)}</span>
         </div>
       </div>
 
-      {/* Controls */}
-      <div className="mt-5 flex items-center justify-center gap-3">
+      {/* Transport Controls */}
+      <div className="mt-5 flex items-center justify-center gap-2.5">
         <button
           type="button"
-          onClick={onRestart}
-          aria-label="Reiniciar canción"
+          onClick={handlePrev}
+          aria-label="Canción anterior"
           className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-cream text-olive-deep transition hover:border-gold hover:bg-parchment active:scale-95"
         >
-          <RotateCcw className="h-4 w-4" />
+          <SkipBack className="h-4 w-4" />
         </button>
 
         <button
@@ -153,7 +168,7 @@ export function VinylShowcase({
           {isPlaying ? (
             <>
               <Pause className="h-4 w-4 text-gold-light" />
-              Pausar música
+              Pausar
             </>
           ) : (
             <>
@@ -161,6 +176,24 @@ export function VinylShowcase({
               Reproducir
             </>
           )}
+        </button>
+
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label="Siguiente canción"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-cream text-olive-deep transition hover:border-gold hover:bg-parchment active:scale-95"
+        >
+          <SkipForward className="h-4 w-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={onRestart}
+          aria-label="Reiniciar canción"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-cream text-olive-deep transition hover:border-gold hover:bg-parchment active:scale-95"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
         </button>
       </div>
     </motion.section>

@@ -118,6 +118,20 @@ export const WEDDING_CONFIG = {
   rsvp: {
     whatsappNumber: '51950551698',
   },
+  tracks: [
+    {
+      id: 'si-me-dices-que-si',
+      title: 'Si me dices que sí',
+      subtitle: 'Balada romántica cristiana · Lado A',
+      src: '/assets/musica.m4a',
+    },
+    {
+      id: 'frente-al-altar',
+      title: 'Frente al Altar',
+      subtitle: 'Canción propia de Sam & Edita · Lado B',
+      src: '/assets/frente-al-altar.m4a',
+    },
+  ],
   media: {
     envelopePoster: '/assets/sobre-sam-edita.jpg',
     envelopeVideo: '/assets/apertura-sobre.mp4',
@@ -126,8 +140,6 @@ export const WEDDING_CONFIG = {
     calendarVideo: '/assets/calendario-6.mp4',
     ringsBanner: '/assets/aros-boda-oro.jpg',
     giftsArt: '/assets/regalos-acuarela.jpg',
-    musicSrc: '/assets/musica.m4a',
-    musicTitle: 'Si me dices que sí',
   },
   branding: {
     label: 'Diseñado por CyP Invitaciones',

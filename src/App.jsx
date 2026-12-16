@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import {
   Check,
   ChevronDown,
@@ -16,9 +16,10 @@ import { WEDDING_CONFIG } from './config/weddingConfig'
 import EnvelopeGate from './components/EnvelopeGate'
 import FloatingMotes from './components/FloatingMotes'
 import PasesGenerator from './components/PasesGenerator'
-import QuickNavBar from './components/QuickNavBar'
+import QuickAccessStrip from './components/QuickAccessStrip'
 import CountdownBand from './components/CountdownBand'
 import TimelineSection from './components/TimelineSection'
+import PrayerWallSection from './components/PrayerWallSection'
 import { VinylShowcase, FloatingMiniVinyl } from './components/VinylPlayer'
 import { BotanicalDivider, ChristianCross, CornerFiligree } from './components/SectionOrnament'
 
@@ -47,6 +48,7 @@ export default function App() {
   }, [])
 
   const [isGateOpen, setIsGateOpen] = useState(false)
+  const [trackIndex, setTrackIndex] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
@@ -59,11 +61,17 @@ export default function App() {
 
   const audioRef = useRef(null)
   const heroRef = useRef(null)
-  const { scrollYProgress } = useScroll({
+
+  const { scrollYProgress: pageProgress } = useScroll()
+  const topLineScale = useSpring(pageProgress, { stiffness: 140, damping: 26 })
+
+  const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   })
-  const heroBgY = useTransform(scrollYProgress, [0, 1], ['0%', '16%'])
+  const heroBgY = useTransform(heroScroll, [0, 1], ['0%', '16%'])
+
+  const activeTrack = WEDDING_CONFIG.tracks[trackIndex] || WEDDING_CONFIG.tracks[0]
 
   useEffect(() => {
     const audio = audioRef.current
@@ -125,7 +133,25 @@ export default function App() {
     setCurrentTime(val)
   }
 
-  const handleCopy = async (key, value, label = 'Dato copiado') => {
+  const handleSelectTrack = (newIdx) => {
+    if (newIdx === trackIndex) {
+      if (!isPlaying) startMusic()
+      return
+    }
+    setTrackIndex(newIdx)
+    setCurrentTime(0)
+    setDuration(0)
+    setTimeout(() => {
+      const audio = audioRef.current
+      if (audio) {
+        audio.load()
+        audio.volume = 0.78
+        audio.play().catch(() => {})
+      }
+    }, 60)
+  }
+
+  const handleCopy = async (key, value, label = 'Dato') => {
     try {
       await navigator.clipboard.writeText(value)
       setCopiedKey(key)
@@ -155,7 +181,16 @@ export default function App() {
 
   return (
     <div className="paper-texture relative min-h-screen overflow-x-hidden text-olive-deep">
-      <audio ref={audioRef} src={WEDDING_CONFIG.media.musicSrc} loop preload="auto" />
+      <audio ref={audioRef} src={activeTrack.src} loop preload="auto" />
+
+      {/* Ultra-thin unobtrusive golden scroll progress hairline */}
+      {isGateOpen && (
+        <motion.div
+          style={{ scaleX: topLineScale, transformOrigin: '0%' }}
+          className="fixed left-0 right-0 top-0 z-40 h-[2.5px] bg-gradient-to-r from-gold-dark via-gold to-gold-light"
+          aria-hidden="true"
+        />
+      )}
 
       {!isGateOpen && (
         <EnvelopeGate
@@ -167,7 +202,6 @@ export default function App() {
       )}
 
       {isGateOpen && <FloatingMotes />}
-      {isGateOpen && <QuickNavBar />}
       {isGateOpen && <FloatingMiniVinyl isPlaying={isPlaying} onToggle={toggleMusic} />}
 
       {/* Floating Copy Toast */}
@@ -199,11 +233,9 @@ export default function App() {
             alt="Santuario iluminado con rosas blancas y olivo"
             className="h-full w-full object-cover object-center"
           />
-          {/* Rich editorial emerald-olive gradient for razor-sharp text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0E1B14]/75 via-[#13251B]/62 to-[#0F1D15]/88" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0E1B14]/75 via-[#13251B]/62 to-[#0F1D15]/90" />
         </motion.div>
 
-        {/* Fine architectural inner gold frame */}
         <div
           className="pointer-events-none absolute inset-4 z-10 rounded-[1.75rem] border border-gold-light/30 sm:inset-7"
           aria-hidden="true"
@@ -230,7 +262,7 @@ export default function App() {
           </h1>
 
           {/* Engraved High-Contrast Date Bar */}
-          <div className="mt-6 flex items-center gap-4 rounded-full border border-gold-light/45 bg-olive-deep/55 px-6 py-2.5 backdrop-blur-md">
+          <div className="mt-6 flex items-center gap-4 rounded-full border border-gold-light/45 bg-olive-deep/60 px-6 py-2.5 backdrop-blur-md">
             <span className="font-display text-[11px] font-medium uppercase tracking-[0.24em] text-ivory sm:text-xs">
               {WEDDING_CONFIG.date.dayLabel}
             </span>
@@ -250,31 +282,6 @@ export default function App() {
           <cite className="mt-2 font-display text-[11px] font-semibold not-italic uppercase tracking-[0.28em] text-gold-light">
             — {WEDDING_CONFIG.verses.hero.ref} —
           </cite>
-
-          {/* Hero Quick-Action Buttons (Ubicación · Regalos · Asistencia) */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-            <a
-              href="#ubicacion"
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold-light/45 bg-ivory/10 px-4 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory backdrop-blur-md transition hover:bg-ivory/20"
-            >
-              <MapPin className="h-3.5 w-3.5 text-gold-light" />
-              Ubicación
-            </a>
-            <a
-              href="#regalos"
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold-light/45 bg-ivory/10 px-4 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory backdrop-blur-md transition hover:bg-ivory/20"
-            >
-              <Gift className="h-3.5 w-3.5 text-gold-light" />
-              Regalos
-            </a>
-            <a
-              href="#asistencia"
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-dark px-5 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory shadow-gold transition hover:brightness-110"
-            >
-              <Send className="h-3.5 w-3.5" />
-              Confirmar
-            </a>
-          </div>
 
           {/* Personalized Pass Card if URL includes ?invitado=... */}
           {urlParams.name && (
@@ -301,11 +308,11 @@ export default function App() {
         </motion.div>
 
         <motion.a
-          href="#vinilo"
+          href="#accesos"
           aria-label="Desplazar hacia abajo"
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-          className="relative z-10 mt-9 flex flex-col items-center gap-1 text-gold-pale/85 transition hover:text-gold-light"
+          className="relative z-10 mt-10 flex flex-col items-center gap-1 text-gold-pale/85 transition hover:text-gold-light"
         >
           <span className="font-sans text-[9px] font-medium uppercase tracking-[0.28em]">
             Descubrir
@@ -314,16 +321,23 @@ export default function App() {
         </motion.a>
       </header>
 
-      {/* ================= SECCIÓN 1: VINILO + PADRES Y PADRINOS ================= */}
-      <div className="relative z-20 mx-auto max-w-3xl space-y-16 px-4 py-14 sm:px-6 sm:py-18">
-        <div id="vinilo" className="scroll-mt-20">
+      {/* ================= BLOQUE 1: ACCESOS RÁPIDOS (SOLO AQUÍ DEBAJO DE PORTADA) + VINILO + PADRES ================= */}
+      <div className="relative z-20 mx-auto max-w-3xl space-y-14 px-4 py-10 sm:px-6 sm:py-14">
+        <div id="accesos" className="scroll-mt-6">
+          <QuickAccessStrip />
+        </div>
+
+        <div id="vinilo" className="scroll-mt-8">
           <VinylShowcase
+            tracks={WEDDING_CONFIG.tracks}
+            trackIndex={trackIndex}
             isPlaying={isPlaying}
             currentTime={currentTime}
             duration={duration}
             onToggle={toggleMusic}
             onRestart={restartMusic}
             onSeek={seekMusic}
+            onSelectTrack={handleSelectTrack}
           />
         </div>
 
@@ -334,20 +348,28 @@ export default function App() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.12 }}
-          className="editorial-card scroll-mt-20 overflow-hidden rounded-[2rem] p-5 text-center sm:p-10"
+          className="editorial-card scroll-mt-8 overflow-hidden rounded-[2rem] p-5 text-center sm:p-10"
         >
           <CornerFiligree position="tl" />
           <CornerFiligree position="tr" />
           <CornerFiligree position="bl" />
           <CornerFiligree position="br" />
 
-          {/* Floral Wreath Frame WITH Sacred Monogram & Verse INSIDE */}
+          {/* Floral Wreath Frame WITH Sacred Verse INSIDE + subtle ivory radial halo for razor-sharp readability */}
           <div className="relative mx-auto max-w-md overflow-hidden rounded-[1.5rem] border border-gold/30 shadow-sm">
             <img
               src={WEDDING_CONFIG.media.oliveFrame}
               alt="Marco floral de rosas blancas y ramas de olivo"
               className="h-auto w-full object-cover"
               loading="lazy"
+            />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 50%, rgba(252,249,243,0.88) 0%, rgba(252,249,243,0.65) 52%, rgba(252,249,243,0.0) 82%)',
+              }}
+              aria-hidden="true"
             />
             <div className="absolute inset-0 flex flex-col items-center justify-center px-10 py-12 text-center sm:px-14">
               <ChristianCross className="h-5 w-4 text-gold-dark" />
@@ -357,7 +379,7 @@ export default function App() {
               <h2 className="mt-2 font-display text-lg font-semibold uppercase leading-snug tracking-[0.12em] text-olive-deep sm:text-xl">
                 Con la bendición de nuestros padres
               </h2>
-              <p className="mt-3 font-serif text-base italic leading-relaxed text-olive-deep/90 sm:text-lg">
+              <p className="mt-3 font-serif text-base font-medium italic leading-relaxed text-olive-deep sm:text-lg">
                 {WEDDING_CONFIG.verses.family.text}
               </p>
               <span className="mt-2 font-display text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-dark">
@@ -419,13 +441,13 @@ export default function App() {
         </motion.section>
       </div>
 
-      {/* ================= SECCIÓN 2: BANDA REAL OLIVO OSCURO (CUENTA REGRESIVA + CALENDARIO HD) ================= */}
-      <div id="fecha" className="scroll-mt-16">
+      {/* ================= BLOQUE 2: BANDA REAL OLIVO OSCURO (CUENTA REGRESIVA + CALENDARIO HD) ================= */}
+      <div id="fecha" className="scroll-mt-4">
         <CountdownBand />
       </div>
 
-      {/* ================= SECCIÓN 3: UBICACIONES, PACTO, ITINERARIO, REGALOS Y RSVP ================= */}
-      <main className="relative z-20 mx-auto max-w-3xl space-y-16 px-4 py-16 sm:px-6">
+      {/* ================= BLOQUE 3: UBICACIONES, PACTO, ITINERARIO, REGALOS, ORACIONES, RSVP Y DESPEDIDA ================= */}
+      <main className="relative z-20 mx-auto max-w-3xl space-y-14 px-4 py-14 sm:px-6">
         {/* ================= CEREMONIA & RECEPCIÓN ================= */}
         <motion.section
           id="ubicacion"
@@ -433,7 +455,7 @@ export default function App() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="scroll-mt-20 space-y-8"
+          className="scroll-mt-8 space-y-8"
         >
           <div className="text-center">
             <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.32em] text-gold-dark">
@@ -515,7 +537,7 @@ export default function App() {
           </div>
         </motion.section>
 
-        {/* ================= PACTO SAGRADO (AROS HD CON CONTRASTE NÍTIDO) ================= */}
+        {/* ================= PACTO SAGRADO (AROS HD) ================= */}
         <motion.section
           variants={fadeUp}
           initial="hidden"
@@ -541,7 +563,7 @@ export default function App() {
         </motion.section>
 
         {/* ================= ITINERARIO ANIMADO ================= */}
-        <div id="itinerario" className="scroll-mt-20">
+        <div id="itinerario" className="scroll-mt-8">
           <TimelineSection />
         </div>
 
@@ -552,7 +574,7 @@ export default function App() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.12 }}
-          className="editorial-card scroll-mt-20 overflow-hidden rounded-[2rem]"
+          className="editorial-card scroll-mt-8 overflow-hidden rounded-[2rem]"
         >
           <div className="aspect-video w-full overflow-hidden bg-cream">
             <img
@@ -575,7 +597,6 @@ export default function App() {
             </p>
 
             <div className="mt-7 grid grid-cols-1 gap-4 text-left sm:grid-cols-2">
-              {/* BCP */}
               <div className="rounded-2xl border border-gold/35 bg-cream/80 p-5">
                 <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
                   {WEDDING_CONFIG.gifts.bank.name}
@@ -630,7 +651,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Yape & Physical Gifts */}
               <div className="flex flex-col justify-between gap-4 rounded-2xl border border-gold/35 bg-cream/80 p-5">
                 <div className="flex items-center justify-between gap-2">
                   <div>
@@ -655,14 +675,26 @@ export default function App() {
                   </button>
                 </div>
 
-                <div className="border-t border-gold/20 pt-3">
-                  <p className="flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-[0.16em] text-gold-dark">
-                    <Gift className="h-3.5 w-3.5" />
-                    {WEDDING_CONFIG.gifts.physical.label}
-                  </p>
-                  <p className="mt-1 font-serif text-lg font-semibold text-olive-deep">
-                    {WEDDING_CONFIG.gifts.physical.address}
-                  </p>
+                <div className="flex items-center justify-between gap-2 border-t border-gold/20 pt-3">
+                  <div>
+                    <p className="flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-[0.16em] text-gold-dark">
+                      <Gift className="h-3.5 w-3.5" />
+                      {WEDDING_CONFIG.gifts.physical.label}
+                    </p>
+                    <p className="mt-1 font-serif text-lg font-semibold text-olive-deep">
+                      {WEDDING_CONFIG.gifts.physical.address}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleCopy('addr', WEDDING_CONFIG.gifts.physical.address, 'Dirección')
+                    }
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gold/45 bg-ivory px-3 py-1.5 font-sans text-[10px] font-semibold text-olive-deep transition hover:bg-parchment"
+                  >
+                    {copiedKey === 'addr' ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                    {copiedKey === 'addr' ? 'Copiado' : 'Copiar'}
+                  </button>
                 </div>
               </div>
             </div>
@@ -688,6 +720,9 @@ export default function App() {
           </p>
         </motion.section>
 
+        {/* ================= MURO DE ORACIONES Y BENDICIONES ================= */}
+        <PrayerWallSection />
+
         {/* ================= CONFIRMAR ASISTENCIA (RSVP WHATSAPP) ================= */}
         <motion.section
           id="asistencia"
@@ -695,7 +730,7 @@ export default function App() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          className="editorial-card scroll-mt-20 relative rounded-[2rem] p-6 sm:p-10"
+          className="editorial-card scroll-mt-8 relative rounded-[2rem] p-6 sm:p-10"
         >
           <CornerFiligree position="tl" />
           <CornerFiligree position="tr" />
@@ -831,9 +866,7 @@ export default function App() {
             — Números 6:24–25 —
           </cite>
 
-          <p className="mt-7 font-serif text-base italic text-olive/80">
-            Con todo nuestro amor,
-          </p>
+          <p className="mt-7 font-serif text-base italic text-olive/80">Con todo nuestro amor,</p>
           <p className="mt-1 font-script text-5xl text-olive-deep">
             {WEDDING_CONFIG.couple.display}
           </p>
