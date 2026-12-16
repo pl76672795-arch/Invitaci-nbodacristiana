@@ -1,5 +1,5 @@
 // Configuración central — Boda Cristiana de Sam & Edita
-// Reemplaza aquí las fotos, canción, número de WhatsApp RSVP o vestimenta apenas los novios lo confirmen.
+// Reemplaza aquí las fotos, canción, número de WhatsApp RSVP apenas los novios lo confirmen.
 window.BODA_CONFIG = {
   novios: {
     el: 'Sam',
@@ -44,10 +44,6 @@ window.BODA_CONFIG = {
     hora: '6:30 p. m.',
     mapsUrl: 'https://maps.app.goo.gl/31mAGwAZ1TsPknYj6?g_st=aw',
   },
-  vestimenta: {
-    estilo: 'Formal / Elegante',
-    nota: 'Agradecemos asistir con vestimenta formal y sobria acorde a la ocasión.',
-  },
   regalos: {
     cuentaBancaria: '30505054446088',
     bancoEtiqueta: 'Cuenta Bancaria (BCP)',
@@ -59,15 +55,14 @@ window.BODA_CONFIG = {
   },
   avisoAdultos: 'Amamos a los pequeños, pero en esta ocasión hemos preparado una celebración especial solo para adultos. ¡Gracias por comprendernos!',
   musica: {
-    titulo: 'Nuestra Canción',
-    subtitulo: 'Sam & Edita · Melodía de boda',
-    // Cuando generemos la canción original, colócala en assets/musica.mp3 y actualiza src: 'assets/musica.mp3'
-    src: '',
+    titulo: 'Tres Hilos Eternos',
+    subtitulo: 'Tres Hilos Eternos · Sam & Edita',
+    src: 'assets/musica.m4a',
   },
   sobre: {
     imagen: 'assets/sobre-sam-edita.jpg',
-    // Opcional: si luego animas el sobre en video, coloca 'assets/apertura-sobre.mp4'
-    video: '',
+    video: 'assets/apertura-sobre.mp4',
+    videoCalendario: 'assets/calendario-6.mp4',
   },
   // Reemplazar src con 'assets/foto-1.jpg', etc. apenas los novios envíen sus fotografías
   galeria: [
