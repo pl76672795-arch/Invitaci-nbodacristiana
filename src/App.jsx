@@ -8,6 +8,8 @@ import {
   Gift,
   Heart,
   MapPin,
+  Minus,
+  Plus,
   Send,
   Sparkles,
   Users,
@@ -30,31 +32,6 @@ const fadeUp = {
     y: 0,
     transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
   },
-}
-
-function fadeAudioVolume(audio, targetVolume, duration, isCurrentSelection) {
-  const startVolume = audio.volume
-  const startedAt = performance.now()
-
-  return new Promise((resolve) => {
-    const updateVolume = (now) => {
-      if (!isCurrentSelection()) {
-        resolve(false)
-        return
-      }
-
-      const progress = Math.min((now - startedAt) / duration, 1)
-      audio.volume = startVolume + (targetVolume - startVolume) * progress
-
-      if (progress < 1) {
-        requestAnimationFrame(updateVolume)
-      } else {
-        resolve(true)
-      }
-    }
-
-    requestAnimationFrame(updateVolume)
-  })
 }
 
 export default function App() {
@@ -80,12 +57,18 @@ export default function App() {
   const [copiedKey, setCopiedKey] = useState('')
   const [toastMsg, setToastMsg] = useState('')
   const [rsvpName, setRsvpName] = useState(urlParams.name)
+  const assignedPasses = useMemo(() => {
+    const n = parseInt(urlParams.passes, 10)
+    return Number.isFinite(n) && n > 0 ? n : 0
+  }, [urlParams.passes])
   const [rsvpStatus, setRsvpStatus] = useState('si')
-  const [rsvpCount, setRsvpCount] = useState(urlParams.passes || '1')
+  const [rsvpCount, setRsvpCount] = useState(() => {
+    const n = parseInt(urlParams.passes, 10)
+    return Number.isFinite(n) && n > 0 ? n : 1
+  })
   const [rsvpNote, setRsvpNote] = useState('')
 
   const audioRef = useRef(null)
-  const trackSelectionRef = useRef(0)
   const heroRef = useRef(null)
 
   const { scrollYProgress: pageProgress } = useScroll()
@@ -152,42 +135,29 @@ export default function App() {
     startMusic()
   }
 
-  const handleSelectTrack = async (newIdx) => {
+  const seekMusic = (val) => {
+    const audio = audioRef.current
+    if (!audio) return
+    audio.currentTime = val
+    setCurrentTime(val)
+  }
+
+  const handleSelectTrack = (newIdx) => {
     if (newIdx === trackIndex) {
       if (!isPlaying) startMusic()
       return
     }
-
-    const audio = audioRef.current
-    if (!audio) return
-
-    const selectionId = ++trackSelectionRef.current
-    const isCurrentSelection = () => trackSelectionRef.current === selectionId
-
-    if (!audio.paused) {
-      const fadedOut = await fadeAudioVolume(audio, 0, 350, isCurrentSelection)
-      if (!fadedOut) return
-      audio.pause()
-    }
-
-    if (!isCurrentSelection()) return
     setTrackIndex(newIdx)
     setCurrentTime(0)
     setDuration(0)
-
-    await new Promise((resolve) => setTimeout(resolve, 0))
-    if (!isCurrentSelection()) return
-
-    audio.load()
-    audio.volume = 0
-    try {
-      await audio.play()
-    } catch {
-      if (isCurrentSelection()) audio.volume = 0.78
-      return
-    }
-
-    await fadeAudioVolume(audio, 0.78, 550, isCurrentSelection)
+    setTimeout(() => {
+      const audio = audioRef.current
+      if (audio) {
+        audio.load()
+        audio.volume = 0.78
+        audio.play().catch(() => {})
+      }
+    }, 60)
   }
 
   const handleCopy = async (key, value, label = 'Dato') => {
@@ -205,9 +175,14 @@ export default function App() {
   const handleRsvpSubmit = (e) => {
     e.preventDefault()
     const guest = rsvpName.trim() || 'Invitado'
+    const safeCount = assignedPasses > 0 ? Math.min(assignedPasses, Math.max(1, rsvpCount)) : 0
+    const passesText =
+      assignedPasses > 0
+        ? ` (${safeCount} de ${assignedPasses} ${assignedPasses === 1 ? 'pase asignado' : 'pases asignados'})`
+        : ''
     const statusLine =
       rsvpStatus === 'si'
-        ? `Sí, confirmo mi asistencia con mucha alegría (${rsvpCount} ${Number(rsvpCount) === 1 ? 'persona' : 'personas'}).`
+        ? `Sí, confirmo mi asistencia con mucha alegría${passesText}.`
         : 'Con mucha pena no podré asistir, pero les envío mis mejores deseos y bendiciones.'
     const extra = rsvpNote.trim() ? `\nMensaje para los novios: ${rsvpNote.trim()}` : ''
     const text = `¡Hola Sam y Edita! Soy *${guest}*.\n${statusLine}${extra}`
@@ -375,6 +350,7 @@ export default function App() {
             duration={duration}
             onToggle={toggleMusic}
             onRestart={restartMusic}
+            onSeek={seekMusic}
             onSelectTrack={handleSelectTrack}
           />
         </div>
@@ -827,23 +803,51 @@ export default function App() {
               </button>
             </div>
 
-            {rsvpStatus === 'si' && (
-              <div>
-                <label className="flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-olive-deep/80">
-                  <Users className="h-3.5 w-3.5 text-gold-dark" />
-                  Número de asistentes
-                </label>
-                <select
-                  value={rsvpCount}
-                  onChange={(e) => setRsvpCount(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-gold/45 bg-ivory px-4 py-3 font-serif text-lg text-olive-deep outline-none focus:border-olive-deep"
-                >
-                  {['1', '2', '3', '4', '5'].map((n) => (
-                    <option key={n} value={n}>
-                      {n} {n === '1' ? 'persona' : 'personas'}
-                    </option>
-                  ))}
-                </select>
+            {rsvpStatus === 'si' && assignedPasses > 0 && (
+              <div className="rounded-xl border border-gold/45 bg-ivory px-4 py-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <span className="flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-olive-deep/80">
+                      <Users className="h-3.5 w-3.5 text-gold-dark" />
+                      {assignedPasses === 1 ? 'Pase asignado' : `Pases confirmados (máx. ${assignedPasses})`}
+                    </span>
+                    {assignedPasses > 1 && (
+                      <p className="mt-0.5 font-serif text-xs italic text-olive-deep/65">
+                        Puedes reducir la cantidad si alguien no podrá acompañarte.
+                      </p>
+                    )}
+                  </div>
+
+                  {assignedPasses === 1 ? (
+                    <span className="shrink-0 rounded-full border border-gold/55 bg-cream px-3 py-1 font-display text-xs font-semibold text-olive-deep">
+                      1 pase
+                    </span>
+                  ) : (
+                    <div className="flex shrink-0 items-center gap-2.5">
+                      <button
+                        type="button"
+                        disabled={rsvpCount <= 1}
+                        onClick={() => setRsvpCount((c) => Math.max(1, c - 1))}
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/60 bg-cream text-olive-deep transition hover:bg-gold-light/40 disabled:cursor-not-allowed disabled:opacity-35"
+                        aria-label="Reducir pases"
+                      >
+                        <Minus className="h-3.5 w-3.5" />
+                      </button>
+                      <span className="w-6 text-center font-display text-base font-bold text-olive-deep">
+                        {rsvpCount}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={rsvpCount >= assignedPasses}
+                        onClick={() => setRsvpCount((c) => Math.min(assignedPasses, c + 1))}
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/60 bg-cream text-olive-deep transition hover:bg-gold-light/40 disabled:cursor-not-allowed disabled:opacity-35"
+                        aria-label="Aumentar hasta el tope asignado"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
             )}
 

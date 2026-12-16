@@ -31,8 +31,8 @@ function downloadIcsFile() {
     'DTSTART:20270206T200000Z',
     'DTEND:20270207T040000Z',
     'SUMMARY:Boda de Sam y Edita',
-    'DESCRIPTION:Con la bendicion de Dios, celebramos la boda de Sam y Edita. Ceremonia: Iglesia Los Andes (3:00 pm). Recepcion: Tres Raices - Pomalca (6:30 pm).',
-    'LOCATION:Iglesia Los Andes, Huayna Capac 1366, La Victoria, Chiclayo',
+    'DESCRIPTION:Con la bendicion de Dios, celebramos la boda de Sam y Edita. Ceremonia: MMM (Movimiento Misionero Mundial) Los Andes (3:00 pm). Recepcion: Tres Raices - Pomalca (6:30 pm).',
+    'LOCATION:MMM (Movimiento Misionero Mundial) Los Andes, Huayna Capac 1366, La Victoria, Chiclayo',
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n')

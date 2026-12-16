@@ -15,7 +15,7 @@ export const WEDDING_CONFIG = {
     year: '2027',
     fullText: 'Sábado 6 de Febrero de 2027',
     googleCalendarUrl:
-      'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+de+Sam+y+Edita&dates=20270206T200000Z/20270207T040000Z&details=Con+la+bendici%C3%B3n+de+Dios%2C+te+invitamos+a+celebrar+la+boda+de+Sam+y+Edita.&location=Iglesia+Los+Andes%2C+Huayna+C%C3%A1pac+1366%2C+La+Victoria%2C+Chiclayo',
+      'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+de+Sam+y+Edita&dates=20270206T200000Z/20270207T040000Z&details=Con+la+bendici%C3%B3n+de+Dios%2C+te+invitamos+a+celebrar+la+boda+de+Sam+y+Edita.&location=MMM+(Movimiento+Misionero+Mundial)+Los+Andes%2C+Huayna+C%C3%A1pac+1366%2C+La+Victoria%2C+Chiclayo',
   },
   verses: {
     hero: {
@@ -57,12 +57,12 @@ export const WEDDING_CONFIG = {
     ceremony: {
       title: 'Ceremonia Religiosa',
       time: '3:00 p. m.',
-      place: 'Iglesia Los Andes',
+      place: 'MMM (Movimiento Misionero Mundial) Los Andes',
       address: 'Huayna Cápac 1366, La Victoria',
       reference: 'Chiclayo, Perú',
       image: '/assets/iglesia-acuarela.jpg',
       mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Iglesia+Los+Andes+Huayna+Capac+1366+La+Victoria+Chiclayo',
+        'https://www.google.com/maps/search/?api=1&query=MMM+Movimiento+Misionero+Mundial+Los+Andes+Huayna+Capac+1366+La+Victoria+Chiclayo',
     },
     reception: {
       title: 'Recepción',
@@ -78,7 +78,7 @@ export const WEDDING_CONFIG = {
     {
       time: '3:00 p. m.',
       title: 'Ceremonia Religiosa',
-      detail: 'Iglesia Los Andes · Unidos delante de Dios',
+      detail: 'MMM (Movimiento Misionero Mundial) Los Andes · Unidos delante de Dios',
     },
     {
       time: '4:45 p. m.',
