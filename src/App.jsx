@@ -32,6 +32,31 @@ const fadeUp = {
   },
 }
 
+function fadeAudioVolume(audio, targetVolume, duration, isCurrentSelection) {
+  const startVolume = audio.volume
+  const startedAt = performance.now()
+
+  return new Promise((resolve) => {
+    const updateVolume = (now) => {
+      if (!isCurrentSelection()) {
+        resolve(false)
+        return
+      }
+
+      const progress = Math.min((now - startedAt) / duration, 1)
+      audio.volume = startVolume + (targetVolume - startVolume) * progress
+
+      if (progress < 1) {
+        requestAnimationFrame(updateVolume)
+      } else {
+        resolve(true)
+      }
+    }
+
+    requestAnimationFrame(updateVolume)
+  })
+}
+
 export default function App() {
   const isPasesRoute = useMemo(() => {
     if (typeof window === 'undefined') return false
@@ -60,6 +85,7 @@ export default function App() {
   const [rsvpNote, setRsvpNote] = useState('')
 
   const audioRef = useRef(null)
+  const trackSelectionRef = useRef(0)
   const heroRef = useRef(null)
 
   const { scrollYProgress: pageProgress } = useScroll()
@@ -126,29 +152,42 @@ export default function App() {
     startMusic()
   }
 
-  const seekMusic = (val) => {
-    const audio = audioRef.current
-    if (!audio) return
-    audio.currentTime = val
-    setCurrentTime(val)
-  }
-
-  const handleSelectTrack = (newIdx) => {
+  const handleSelectTrack = async (newIdx) => {
     if (newIdx === trackIndex) {
       if (!isPlaying) startMusic()
       return
     }
+
+    const audio = audioRef.current
+    if (!audio) return
+
+    const selectionId = ++trackSelectionRef.current
+    const isCurrentSelection = () => trackSelectionRef.current === selectionId
+
+    if (!audio.paused) {
+      const fadedOut = await fadeAudioVolume(audio, 0, 350, isCurrentSelection)
+      if (!fadedOut) return
+      audio.pause()
+    }
+
+    if (!isCurrentSelection()) return
     setTrackIndex(newIdx)
     setCurrentTime(0)
     setDuration(0)
-    setTimeout(() => {
-      const audio = audioRef.current
-      if (audio) {
-        audio.load()
-        audio.volume = 0.78
-        audio.play().catch(() => {})
-      }
-    }, 60)
+
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    if (!isCurrentSelection()) return
+
+    audio.load()
+    audio.volume = 0
+    try {
+      await audio.play()
+    } catch {
+      if (isCurrentSelection()) audio.volume = 0.78
+      return
+    }
+
+    await fadeAudioVolume(audio, 0.78, 550, isCurrentSelection)
   }
 
   const handleCopy = async (key, value, label = 'Dato') => {
@@ -336,7 +375,6 @@ export default function App() {
             duration={duration}
             onToggle={toggleMusic}
             onRestart={restartMusic}
-            onSeek={seekMusic}
             onSelectTrack={handleSelectTrack}
           />
         </div>
