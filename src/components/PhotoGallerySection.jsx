@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Heart, X } from 'lucide-react'
 import { WEDDING_CONFIG } from '../config/weddingConfig'
@@ -17,6 +18,15 @@ export default function PhotoGallerySection() {
   const photos = WEDDING_CONFIG.gallery || []
   const [activeIdx, setActiveIdx] = useState(null)
 
+  useEffect(() => {
+    if (activeIdx === null) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [activeIdx])
+
   if (!photos.length) return null
 
   const featured = photos[0]
@@ -32,6 +42,72 @@ export default function PhotoGallerySection() {
     e.stopPropagation()
     setActiveIdx((i) => (i === photos.length - 1 ? 0 : i + 1))
   }
+
+  const lightbox = (
+    <AnimatePresence>
+      {activeIdx !== null && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={closePhoto}
+          style={{ backgroundColor: 'rgba(10, 20, 14, 0.94)' }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center p-4 backdrop-blur-md"
+        >
+          <button
+            type="button"
+            onClick={closePhoto}
+            aria-label="Cerrar fotografía"
+            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-gold-light/55 bg-olive-deep text-ivory shadow-xl transition hover:bg-olive"
+          >
+            <X className="h-5 w-5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={prevPhoto}
+            aria-label="Foto anterior"
+            className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold-light/55 bg-olive-deep text-ivory shadow-xl transition hover:bg-olive sm:left-6"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+
+          <motion.div
+            key={activeIdx}
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.25 }}
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[88vh] w-full max-w-3xl flex-col items-center text-center"
+          >
+            <img
+              src={photos[activeIdx].src}
+              alt={photos[activeIdx].caption}
+              className="mx-auto max-h-[72vh] w-auto rounded-2xl border-2 border-gold/65 object-contain shadow-2xl"
+            />
+            <div className="mt-4 inline-flex flex-col items-center gap-1 rounded-2xl border border-gold/55 bg-olive-deep/95 px-5 py-2.5 shadow-xl">
+              <p className="font-serif text-base font-medium italic text-ivory sm:text-lg">
+                {photos[activeIdx].caption}
+              </p>
+              <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-light">
+                {activeIdx + 1} / {photos.length}
+              </span>
+            </div>
+          </motion.div>
+
+          <button
+            type="button"
+            onClick={nextPhoto}
+            aria-label="Foto siguiente"
+            className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold-light/55 bg-olive-deep text-ivory shadow-xl transition hover:bg-olive sm:right-6"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
 
   return (
     <>
@@ -76,7 +152,7 @@ export default function PhotoGallerySection() {
               />
             </div>
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-olive-deep/80 via-olive-deep/25 to-transparent px-4 pb-3.5 pt-10 text-left">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-light/60 bg-olive-deep/75 px-3 py-0.5 font-sans text-[9px] font-semibold uppercase tracking-[0.2em] text-gold-light backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-light/60 bg-olive-deep/85 px-3 py-0.5 font-sans text-[9px] font-semibold uppercase tracking-[0.2em] text-gold-light backdrop-blur-sm">
                 <Heart className="h-2.5 w-2.5 fill-gold-light text-gold-light" />
                 {featured.caption}
               </span>
@@ -117,64 +193,7 @@ export default function PhotoGallerySection() {
         <BotanicalDivider />
       </motion.section>
 
-      {/* Fullscreen HD Lightbox */}
-      <AnimatePresence>
-        {activeIdx !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closePhoto}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A140E]/92 p-4 backdrop-blur-sm"
-          >
-            <button
-              type="button"
-              onClick={closePhoto}
-              aria-label="Cerrar fotografía"
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-gold-light/40 bg-olive-deep/80 text-ivory transition hover:bg-olive"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={prevPhoto}
-              aria-label="Foto anterior"
-              className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold-light/40 bg-olive-deep/80 text-ivory transition hover:bg-olive sm:left-6"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-
-            <motion.div
-              key={activeIdx}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-h-[85vh] max-w-3xl text-center"
-            >
-              <img
-                src={photos[activeIdx].src}
-                alt={photos[activeIdx].caption}
-                className="mx-auto max-h-[76vh] w-auto rounded-2xl border border-gold/50 object-contain shadow-2xl"
-              />
-              <p className="mt-3 font-serif text-lg italic text-gold-light">
-                {photos[activeIdx].caption}
-              </p>
-            </motion.div>
-
-            <button
-              type="button"
-              onClick={nextPhoto}
-              aria-label="Foto siguiente"
-              className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gold-light/40 bg-olive-deep/80 text-ivory transition hover:bg-olive sm:right-6"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {typeof document !== 'undefined' ? createPortal(lightbox, document.body) : null}
     </>
   )
 }
