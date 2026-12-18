@@ -5,6 +5,7 @@ import {
   ChevronDown,
   Clock,
   Copy,
+  Download,
   Gift,
   Heart,
   MapPin,
@@ -21,6 +22,7 @@ import PasesGenerator from './components/PasesGenerator'
 import QuickAccessStrip from './components/QuickAccessStrip'
 import CountdownBand from './components/CountdownBand'
 import TimelineSection from './components/TimelineSection'
+import PhotoGallerySection from './components/PhotoGallerySection'
 import PrayerWallSection from './components/PrayerWallSection'
 import { VinylShowcase, FloatingMiniVinyl } from './components/VinylPlayer'
 import { BotanicalDivider, ChristianCross, CornerFiligree } from './components/SectionOrnament'
@@ -581,6 +583,9 @@ export default function App() {
           <TimelineSection />
         </div>
 
+        {/* ================= GALERÍA EDITORIAL DE LOS NOVIOS ================= */}
+        <PhotoGallerySection />
+
         {/* ================= MESA DE REGALOS CON ACUARELA HD ================= */}
         <motion.section
           id="regalos"
@@ -615,6 +620,11 @@ export default function App() {
                 <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
                   {WEDDING_CONFIG.gifts.bank.name}
                 </p>
+                {WEDDING_CONFIG.gifts.bank.holder && (
+                  <p className="mt-1 font-serif text-sm italic text-olive-deep/85">
+                    Titular: {WEDDING_CONFIG.gifts.bank.holder}
+                  </p>
+                )}
 
                 <div className="mt-3 flex items-center justify-between gap-2">
                   <div>
@@ -666,27 +676,53 @@ export default function App() {
               </div>
 
               <div className="flex flex-col justify-between gap-4 rounded-2xl border border-gold/35 bg-cream/80 p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-                      Yape
-                    </p>
-                    <p className="mt-1 font-mono text-base font-bold text-olive-deep">
-                      {WEDDING_CONFIG.gifts.yape.display}
-                    </p>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+                        Yape
+                      </p>
+                      <p className="mt-1 font-mono text-base font-bold text-olive-deep">
+                        {WEDDING_CONFIG.gifts.yape.display}
+                      </p>
+                      <p className="font-serif text-sm italic text-olive-deep/80">
+                        {WEDDING_CONFIG.gifts.yape.holder}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('yape', WEDDING_CONFIG.gifts.yape.number, 'Yape')}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-olive-deep px-3.5 py-1.5 font-sans text-[10px] font-semibold text-ivory transition hover:bg-olive"
+                    >
+                      {copiedKey === 'yape' ? (
+                        <Check className="h-3 w-3 text-gold-light" />
+                      ) : (
+                        <Copy className="h-3 w-3 text-gold-light" />
+                      )}
+                      {copiedKey === 'yape' ? 'Copiado' : 'Copiar'}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy('yape', WEDDING_CONFIG.gifts.yape.number, 'Yape')}
-                    className="inline-flex items-center gap-1 rounded-full bg-olive-deep px-3.5 py-1.5 font-sans text-[10px] font-semibold text-ivory transition hover:bg-olive"
-                  >
-                    {copiedKey === 'yape' ? (
-                      <Check className="h-3 w-3 text-gold-light" />
-                    ) : (
-                      <Copy className="h-3 w-3 text-gold-light" />
-                    )}
-                    {copiedKey === 'yape' ? 'Copiado' : 'Copiar'}
-                  </button>
+
+                  {WEDDING_CONFIG.gifts.yape.qr && (
+                    <div className="mt-4 flex flex-col items-center">
+                      <div className="overflow-hidden rounded-xl border border-gold/55 bg-white p-1.5 shadow-sm">
+                        <img
+                          src={WEDDING_CONFIG.gifts.yape.qr}
+                          alt={`QR Yape de ${WEDDING_CONFIG.gifts.yape.holder}`}
+                          loading="lazy"
+                          className="h-44 w-auto rounded-lg object-contain"
+                        />
+                      </div>
+                      <a
+                        href={WEDDING_CONFIG.gifts.yape.qr}
+                        download="Yape-Boda-Sam-y-Edita.jpg"
+                        className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-gold/55 bg-ivory px-4 py-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-olive-deep transition hover:bg-parchment"
+                      >
+                        <Download className="h-3 w-3 text-gold-dark" />
+                        Guardar QR
+                      </a>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex items-center justify-between gap-2 border-t border-gold/20 pt-3">

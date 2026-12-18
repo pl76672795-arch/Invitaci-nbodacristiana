@@ -18,6 +18,7 @@ export function VinylShowcase({
   duration,
   onToggle,
   onRestart,
+  onSeek,
   onSelectTrack,
 }) {
   const currentTrack = tracks[trackIndex] || tracks[0]
@@ -127,23 +128,21 @@ export function VinylShowcase({
         ))}
       </div>
 
-      {/* Read-only song progress */}
+      {/* Interactive Scrubber */}
       <div className="mx-auto mt-5 max-w-xs">
-        <div
-          role="progressbar"
+        <input
+          type="range"
+          min={0}
+          max={duration || 100}
+          step={0.5}
+          value={currentTime}
+          onChange={(e) => onSeek(Number(e.target.value))}
           aria-label="Progreso de la canción"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progress)}
-          className="h-1.5 w-full overflow-hidden rounded-full bg-parchment"
-        >
-          <motion.div
-            initial={false}
-            animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
-            className="h-full rounded-full bg-gold-dark"
-          />
-        </div>
+          className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-parchment accent-gold-dark"
+          style={{
+            background: `linear-gradient(to right, #9B7830 ${progress}%, #E8DEC9 ${progress}%)`,
+          }}
+        />
         <div className="mt-1.5 flex justify-between font-mono text-[10px] text-olive/70">
           <span>{formatTime(currentTime)}</span>
           <span>{formatTime(duration)}</span>

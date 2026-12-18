@@ -35,7 +35,7 @@ export const WEDDING_CONFIG = {
     groom: {
       label: 'Padres del Novio',
       father: 'Oswaldo Acosta Santisteban',
-      mother: 'Elsa Gavina Acosta Abanto',
+      mother: 'Elsa Gabina Acosta Abanto',
     },
     bride: {
       label: 'Padres de la Novia',
@@ -101,12 +101,15 @@ export const WEDDING_CONFIG = {
       'Tu presencia y tus oraciones son el mejor regalo que podemos recibir. Si deseas tener un detalle adicional con nosotros, puedes hacerlo mediante:',
     bank: {
       name: 'Cuenta Bancaria BCP',
+      holder: 'Vlademiro Sam Acosta Acosta',
       account: '30505054446088',
       cci: '00230510505444608818',
     },
     yape: {
       number: '950551698',
       display: '950 551 698',
+      holder: 'Vlademiro Sam Acosta Acosta',
+      qr: '/assets/yape-qr.jpg',
     },
     physical: {
       label: 'Entrega de regalos físicos',
@@ -130,6 +133,38 @@ export const WEDDING_CONFIG = {
       title: 'Frente al Altar',
       subtitle: 'Canción propia de Sam & Edita · Lado B',
       src: '/assets/frente-al-altar.m4a',
+    },
+  ],
+  gallery: [
+    {
+      src: '/assets/foto-destacada.jpg',
+      caption: 'Sam & Edita · Unidos delante de Dios',
+      portrait: false,
+    },
+    {
+      src: '/assets/foto-1.jpg',
+      caption: 'Nuestras iniciales, nuestra historia',
+      portrait: true,
+    },
+    {
+      src: '/assets/foto-2.jpg',
+      caption: 'Con amor y gratitud en el corazón',
+      portrait: true,
+    },
+    {
+      src: '/assets/foto-3.jpg',
+      caption: 'Caminando juntos de la mano de Dios',
+      portrait: false,
+    },
+    {
+      src: '/assets/foto-4.jpg',
+      caption: 'Sonrisas que celebran un nuevo comienzo',
+      portrait: false,
+    },
+    {
+      src: '/assets/foto-5.jpg',
+      caption: 'Mirando hacia el futuro con fe',
+      portrait: false,
     },
   ],
   media: {
