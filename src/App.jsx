@@ -797,6 +797,11 @@ export default function App() {
             <p className="mt-2 font-serif text-lg italic text-olive-deep/80">
               Por favor, confírmanos tu presencia para preparar todo con mucho cariño.
             </p>
+            <div className="mt-3 flex justify-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-olive-deep px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-light shadow-sm">
+                Por favor confirmar hasta el 15 de enero de 2027
+              </span>
+            </div>
           </div>
 
           <form onSubmit={handleRsvpSubmit} className="mx-auto mt-7 max-w-md space-y-4">
